@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use its results, code or data."
+title: "Paley Tournaments and Dice"
+type: software
+authors:
+  - family-names: Lin
+    given-names: Jianhua
+    affiliation: Independent Researcher
+    email: hayasi25252@outlook.com
+keywords:
+  - Paley tournaments
+  - Schütte's property
+  - nontransitive dice
+  - OEIS A362137
+repository-code: "https://github.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice"
+url: "https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/"

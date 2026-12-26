@@ -1,0 +1,17 @@
+name: Witnesses and block coverage
+on:
+  push:
+    paths: ['data/**', 'src/**', '.github/workflows/verification.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sha256sum -c data/SHA256SUMS
+      - run: python3 src/check.py
+      - run: c++ -O3 -std=c++17 src/engine.cpp -o engine
+      - run: echo '2 3 51 1' | ./engine 3947 | grep -x 'DONE 188136 188076'

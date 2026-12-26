@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+/work/
+/build/
+/_site/
+/engine
+/verify-dice
+*.tmp
+*.log
+.lake/
+/outputs/
+
+# Publish only the English manuscript and its build inputs.
+/proof/paper/*
+!/proof/paper/README.md
+!/proof/paper/main.tex
+!/proof/paper/main.pdf
+!/proof/paper/references.bib

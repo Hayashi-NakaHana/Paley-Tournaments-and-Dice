@@ -1,0 +1,384 @@
+% !TeX program = lualatex
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,booktabs,fontspec}
+\setmainfont{LibertinusSerif-Regular.otf}[
+  BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,
+  BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{LibertinusSans-Regular.otf}[
+  BoldFont=LibertinusSans-Bold.otf,ItalicFont=LibertinusSans-Italic.otf]
+\usepackage{euler-math}
+\usepackage{titlesec}
+\titleformat*{\section}{\normalfont\Large\sffamily\bfseries}
+\titleformat*{\subsection}{\normalfont\large\sffamily\bfseries}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{6pt}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{darkgreen}{RGB}{0,90,55}
+\usepackage[colorlinks,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\sffamily The smallest Paley tournament with Schütte's property $S_7$}
+\author{Jianhua Lin\\{\small Independent Researcher}\\
+{\small\href{mailto:hayasi25252@outlook.com}{hayasi25252@outlook.com}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tournament of order at least seven has Schütte's property $S_7$ if every seven vertices have a common predecessor.
+An exhaustive search gives $3947$ as the least order of a Paley tournament with this property.
+We realize this tournament by $3947$ equal-mean dice with $1873$ equiprobable faces each.
+
+\medskip\noindent\textbf{Keywords:} Paley tournaments, domination, nontransitive dice.
+
+\smallskip\noindent\textbf{MSC 2020:} 05C20, 05C69.
+\end{abstract}
+
+\section{Seven vertices with a common predecessor}
+
+Suppose seven players have chosen distinct dice from a collection.
+An eighth player wants a remaining die that beats each of the seven in a separate roll with probability greater than one half.
+The choice must work against all seven opponents, although a single roll need not beat them all at once.
+
+Orient an edge from the favored die to its opponent whenever the two winning probabilities differ and ties are impossible.
+If every pair has such an edge, the result is a tournament.
+For $k\Ge 1$, a tournament of order at least $k$ has property $S_k$ if every $k$-set has a common predecessor.
+Equivalently, its domination number exceeds $k$.
+Indeed, a set has no common predecessor precisely when it sends an edge to every vertex outside it, and any dominating set of size less than $k$ can be enlarged to size $k$.
+
+For a prime power $q\equiv 3\pmod 4$, the Paley tournament $P_q$ has vertex set $\F_q$ and orientation
+\begin{equation}\label{eq:edge}
+  u\to v \quad\Longleftrightarrow\quad v-u\in\{z^2:z\in\F_q,\ z\ne 0\}.
+\end{equation}
+The multiplicative group has order twice an odd number, so $-1$ is a nonsquare.
+Exactly one direction in \eqref{eq:edge} holds for distinct vertices.
+
+Graham and Spencer \citep[p.~45]{GS} used quadratic residues modulo a prime to construct tournaments with $S_k$.
+For small $k$ one can ask for the least field order that works.
+Bozóki \citep[Proposition~1 and the discussion on p.~43]{Bozoki} reports Fisher's values $67$, $331$ and $1163$ for $k=4,5,6$, respectively, and describes a partial check for $k=6$.
+Bozóki also studies the realization of Paley tournaments by dice \citep[pp.~39--40]{Bozoki}.
+
+\begin{theorem}\label{th:paley}
+The least prime power $q\Ge 7$ congruent to $3$ modulo $4$ for which $P_q$ has $S_7$ is $3947$.
+\end{theorem}
+
+\begin{theorem}\label{th:dice}
+There are $3947$ dice with equal means and $1873$ equiprobable faces each, with distinct positive integer labels across all faces, whose pairwise winning probabilities realize $P_{3947}$.
+\end{theorem}
+
+\begin{corollary}
+Any seven distinct dice in the collection of Theorem~\ref{th:dice} admit a remaining die favored against each of them.
+\end{corollary}
+\begin{proof}
+Take the die indexed by a common predecessor supplied by Theorem~\ref{th:paley}.
+\end{proof}
+
+For arbitrary tournaments the first theorem gives an upper bound of $3947$ on the minimum order.
+The second gives an upper bound on the number of faces.
+The two computations have different forms.
+For the graph we search for a seven-set with no common predecessor.
+For the dice we give a table of labels whose pairwise comparisons suffice to verify the construction.
+
+\section{Excluding smaller fields}\label{sec:small}
+
+Write $B(v)=\{u:u\to v\}$ and put
+\begin{equation}\label{eq:C}
+ C(A)=\bigcap_{v\in A}B(v),\qquad c(A)=|C(A)|.
+\end{equation}
+Call a seven-set $S$ deficient if $c(S)=0$.
+One such set suffices to exclude an order.
+
+\begin{proposition}\label{prop:small}
+Every admissible field order from $7$ through $3946$ has a deficient seven-set.
+\end{proposition}
+\begin{proof}
+Enumerate the primes $p<3947$ by trial division and form successive powers below $3947$.
+Retaining orders at least $7$ congruent to $3$ modulo $4$ gives $277$ primes and five proper prime powers.
+For each prime the accompanying table supplies seven distinct residues.
+For every $u$ we check that at least one listed $v$ satisfies
+\begin{equation*}
+ (v-u)^{(p-1)/2}\not\equiv 1\pmod p.
+\end{equation*}
+For $u\ne v$ this is Euler's criterion for a nonsquare. At $u=v$ the power is zero.
+For instance, at the largest prime $3943$ the set is
+$\{0,1,114,1201,2730,2875,3469\}$.
+
+For $q=p^e$ with $e>1$, interpret the base-$p$ digits of an integer as coefficients in increasing degree in $\F_p[X]/(f)$.
+Table~\ref{tab:fields} gives the complete input for these fields.
+Trial division by all monic polynomials of degrees $1$ through $\lfloor e/2\rfloor$ finds no divisor of $f$.
+A reducible polynomial would have a factor in that range.
+Squaring each nonzero element modulo $f$ gives $(q-1)/2$ distinct values.
+For every $u$, at least one of the seven differences $v-u$ is absent from this list.
+The check in Appendix~\ref{app:files} verifies the two lists against the enumerated orders and tests every vertex.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Field orders, defining polynomials and integer encodings of the seven vertices.}
+\label{tab:fields}
+\begin{tabular}{rll}
+\toprule
+$q$ & $f(X)$ & $S$\\
+\midrule
+$27$ & $X^3+2X+1$ & $0,1,2,4,17,22,24$\\
+$243$ & $X^5+2X+1$ & $0,1,2,10,82,136,231$\\
+$343$ & $X^3+3X+2$ & $0,1,2,26,83,98,257$\\
+$1331$ & $X^3+X+4$ & $0,1,5,202,343,767$\\
+$2187$ & $X^7+X^2+2X+1$ & $0,1,864,1450,1540,1643,1879$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Choosing five vertices}\label{sec:five}
+
+We now work in the prime field of order $p=3947$, using representatives from $0$ through $p-1$.
+Suppose a deficient set $S$ exists.
+Among its $21$ five-subsets choose $A$ minimizing $c(A)$ in \eqref{eq:C}, and write $n=c(A)$.
+We normalize $A$ before looking for the two missing vertices.
+This order of choices allows us to use minimality even when a replacement changes the normalization.
+
+\subsection{Normalization by a directed edge}
+
+For three distinct elements $u,v,w$, order the first two so that $u\to v$ and define
+\begin{equation}\label{eq:rho}
+ \rho(u,v;w)=\frac{w-u}{v-u}\quad\text{in }\F_p.
+\end{equation}
+The map taking $z$ to $(z-u)/(v-u)$ preserves \eqref{eq:edge} because $v-u$ is a square.
+Every translation followed by multiplication by a nonzero square preserves the value in \eqref{eq:rho}.
+
+\begin{lemma}\label{lem:norm}
+After such a change of coordinates, $A=\{0,1,t,a,b\}$ with
+$2\Le t<a<b<p$.
+For every triple of $A$, all three choices of its distinguished pair give a value of $\rho$ at least $t$.
+\end{lemma}
+\begin{proof}
+Take the smallest integer representative among the $30$ values obtained by choosing a pair and a third point of $A$.
+Send the directed pair attaining this minimum to $(0,1)$.
+The third point becomes the minimum $t$.
+The two remaining images exceed $t$ by distinctness and the choice of the pair.
+Invariance gives the assertion for every triple.
+\end{proof}
+
+The search loops over $t$ and tests $\{0,1,t\}$.
+It retains a candidate $a>t$ if each triple containing $a$ and two of $0,1,t$ passes the same test.
+It chooses $b>a$ from that list and checks the three triples containing both $a$ and $b$.
+These tests cover all ten triples.
+Ties in the choice of a minimizing pair can cause repeated visits.
+
+\subsection{Replacing a vertex}
+
+For each $v\in A$ put
+\begin{equation}\label{eq:miss}
+ H_v=C(A\setminus\{v\})\setminus B(v).
+\end{equation}
+A vertex in $H_v$ beats the other four members and may equal $v$.
+Excluding equality here would change the replacement counts.
+
+\begin{lemma}\label{lem:replace}
+Write $S\setminus A=\{x,y\}$, ordering the two points so that
+$k=|C(A)\cap B(x)|$ is the smaller of the two intersection sizes, allowing ties.
+Then
+\begin{equation}\label{eq:bounds}
+ 2k\Le n,\qquad |H_v\cap B(x)|\Ge n-k\quad(v\in A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The intersections of $B(x)$ and $B(y)$ with $C(A)$ are disjoint, since a vertex in both would beat all of $S$.
+Their sizes sum to at most $n$.
+For each $v$, the disjoint decomposition in \eqref{eq:miss} gives
+\begin{equation*}
+ c\bigl((A\setminus\{v\})\cup\{x\}\bigr)=k+|H_v\cap B(x)|.
+\end{equation*}
+The set on the left is a five-subset of $S$, so its count is at least $n$.
+\end{proof}
+
+Thus we discard $A$ if any $H_v$ has size below $\lceil n/2\rceil$.
+For each remaining $A$ we try every $x$ outside $A$ with
+$c(\{0,1,t,a,x\})\Ge n$.
+This is the replacement test for $v=b$.
+We test $2k\Le n$ and the other four inequalities in \eqref{eq:bounds}.
+The last vertex must belong to
+\begin{equation}\label{eq:last}
+ Y=\bigl(\F_p\setminus(A\cup\{x\})\bigr)
+ \setminus\bigcup_{u\in C(A)\cap B(x)}\{z:u\to z\}.
+\end{equation}
+Every $y\in Y$ gives a deficient set, since the union removes exactly the points beaten by some common predecessor of the first six vertices.
+If $k=0$ the union is empty.
+No ordering restriction relative to $t,a,b$ is imposed on $x$ or $y$.
+
+\section{The search at order 3947}\label{sec:run}
+
+For fixed $t$ we store four disjoint groups of vertices.
+One consists of the common predecessors of $0,1,t$.
+Each of the other three consists of vertices that fail to beat just one specified member of this triple.
+Within each group we store $B(z)$ restricted to the group as a bit vector for every $z$.
+Intersecting the first group with $B(a)$ and $B(b)$ gives $C(A)$.
+Intersecting it with just one of these two sets and the complement of the other gives $H_b$ or $H_a$, respectively.
+The three remaining groups intersected with both sets give the other three sets in \eqref{eq:miss}.
+
+For fixed $t,a$, the count for replacing $b$ depends only on $x$.
+Sorting the candidates by decreasing count allows the loop to stop at the first count below $n$.
+For each surviving $x$, the program computes \eqref{eq:last} by intersecting complements of out-neighborhoods, then removing the six used vertices and any padding bits.
+
+The first pass handles $n\Le\lfloor3947/40\rfloor=98$.
+The second handles $n>98$ and can omit replacement counts at most $98$ before sorting.
+For each $t$ the first pass covers the whole range of $a$ in one block.
+The second partitions the integers from $t+1$ through $3946$ into consecutive blocks of length $48$, truncating the last block.
+A visit is counted after the triple tests and the pass selection, before the replacement tests.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Block counts and five-set visits by common predecessor count.}
+\label{tab:run}
+\begin{tabular}{lrr}
+\toprule
+Range & Blocks & Visits\\
+\midrule
+$n\Le 98$ & $3\,945$ & $702\,725$\\
+$n>98$ & $164\,008$ & $1\,024\,743\,213$\\
+\midrule
+Total & $167\,953$ & $1\,025\,445\,938$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:paley}]
+Trial division through $62$ confirms that $3947$ is prime, and $3947\equiv3\pmod4$.
+If $P_{3947}$ had a deficient set, choose a minimizing five-subset and apply Lemma~\ref{lem:norm} to the entire set.
+The transformation preserves all predecessor counts.
+One of the two passes must visit the transformed five-subset.
+Lemma~\ref{lem:replace} ensures that at least one ordering of the two remaining vertices survives every rejection test.
+The last vertex would then appear in \eqref{eq:last}.
+The exhaustive computation recorded in Table~\ref{tab:run} completed every block without finding such a vertex.
+This proves the positive assertion by computation.
+Proposition~\ref{prop:small} excludes every smaller admissible order.
+\end{proof}
+
+\section{Dice with equal means}\label{sec:dice}
+
+Arrange the labels in a rectangular array, one row per die and one column per face index.
+Assume the labels in each column are distinct and every label in a later column exceeds every label in an earlier one.
+For two rows $i,j$ of length $d$, let $w_{ij}$ count the columns in which row $i$ has the larger label.
+With independent uniform rolls $D_i,D_j$ we have
+\begin{equation}\label{eq:roll}
+ \Pr(D_i>D_j)=\frac{\binom{d}{2}+w_{ij}}{d^2}.
+\end{equation}
+Indeed, there are $\binom{d}{2}$ ways for the first die to use a later column, and only equal column indices require a comparison.
+Thus the direction of an edge depends solely on a majority of column orders.
+
+\begin{lemma}\label{lem:balance}
+Any list of $m$ strict orders on $p$ objects can be represented by $m+2$ columns of distinct positive integers with equal row sums and the same pairwise majority margins, where the margin is the difference between the two win counts.
+\end{lemma}
+\begin{proof}
+In column $j$, for $1\Le j\Le m$, use the integers from $(j-1)p+1$ to $jp$ in the prescribed order.
+Write $s_i$ for the sum of row $i$ and $M$ for the largest row sum.
+Sort the rows by increasing deficit $M-s_i$, breaking ties by index.
+Let $r_i$ be the position of row $i$, starting at zero.
+With $L=(m+1)p$, append the entries
+\begin{equation}\label{eq:balance}
+  L-r_i,\qquad L+1+r_i+M-s_i.
+\end{equation}
+The first column decreases strictly with position and lies above $mp$.
+The second increases strictly and lies above $L$.
+Each row wins exactly one of the two comparisons against any other row.
+Both added entries together bring the row sum to $2L+1+M$.
+\end{proof}
+
+\subsection{Finding the column orders}
+
+A starting order assigns a rank $R(i)$ to each field element.
+For every nonzero square $h$ we take the column with ranks $R(hi)$.
+On an edge $i\to j$, put $\delta=j-i$.
+As $h$ runs through the squares, so does $h\delta$.
+Consequently the number of wins in these $1973$ columns depends only on $i/\delta$.
+It therefore suffices to compute $3947$ row-pair win counts, one for each edge of the form $z\to z+1$.
+
+Deleting columns breaks this symmetry.
+The search keeps the win count of each directed edge and tries to remove two columns at a time.
+For an edge short of a majority, it considers a column where the endpoints occur in the wrong order and moves one endpoint past the other.
+Such a move may also reverse comparisons with intermediate entries.
+A Boolean constraint system selects moves on disjoint intervals within each column and limits losses on other edges to their surplus above the required majority.
+The search need only produce a candidate array.
+The following check uses the array directly.
+
+\begin{proof}[Proof of Theorem~\ref{th:dice}]
+The first $1871$ columns of the accompanying array are permutations of consecutive blocks of $3947$ integers.
+The maximum partial row sum is $6\,908\,535\,124$.
+The final two columns agree with \eqref{eq:balance} of Lemma~\ref{lem:balance}.
+The common sum is $6\,923\,312\,693$ and the largest label is $7\,439\,799$.
+
+For each of the $7\,787\,431$ unordered pairs, orient the pair by \eqref{eq:edge} and count the columns won by its tail.
+The minimum is $937$ and the maximum is $978$.
+By \eqref{eq:roll}, every edge $i\to j$ satisfies
+\begin{equation*}
+ \frac12 < \frac{1\,754\,065}{3\,508\,129}
+ \Le \Pr(D_i>D_j) \Le \frac{1\,754\,106}{3\,508\,129}.
+\end{equation*}
+The two endpoints for the winning probability are attained.
+\end{proof}
+
+At the lower endpoint the favored die wins exactly one more outcome than it loses.
+The question of how few faces suffice for this particular tournament remains separate from the minimum order problem.
+
+\section*{Statement on the use of AI}
+The author used GPT to assist with implementation and verification of counterexamples.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Reproducing the finite checks}\label{app:files}
+
+All paths are relative to the repository root.
+The inputs for Section~\ref{sec:small} are
+\begin{verbatim}
+data/prime-counterexamples.csv
+data/prime-power-counterexamples.json
+\end{verbatim}
+The script \path{src/check.py} generates the expected block keys from Section~\ref{sec:run} and checks that each occurs once with a completion flag in \path{data/verification-blocks.txt}.
+Each line gives the pass, $t$, the first allowed $a$, the visit count and the flag.
+The block index checks coverage of the recorded jobs.
+It cannot certify the computations within them.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ll}
+\toprule
+Mathematical quantity & Identifier in \path{src/engine.cpp}\\
+\midrule
+$\rho$ and the three tests per triple & \texttt{norm}, \texttt{ok}\\
+$C(A)$ within the first group & \texttt{g[0].fix}\\
+$H_v$ in the order $0,1,t,a,b$ & \texttt{masks[0]} through \texttt{masks[4]}\\
+$c(\{0,1,t,a,x\})$ & \texttt{counts[x]}\\
+$n$ and $k$ in Section~\ref{sec:five} & \texttt{n}, \texttt{k}\\
+Candidates before removing used vertices & \texttt{ys}\\
+Visits in a block & \texttt{full}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Python assertions enabled, run the following commands from the repository root.
+The dice verifier checks positivity, separation, distinctness, row sums and every pairwise majority in Section~\ref{sec:dice}.
+\begin{verbatim}
+python3 src/check.py
+c++ -std=c++17 -O3 src/verify-dice.cpp -o verify-dice
+./verify-dice < dice/3947x1873/dice-3947x1873.txt
+\end{verbatim}
+To repeat the positive computation, run
+\begin{verbatim}
+c++ -std=c++17 -O3 src/engine.cpp -o engine
+python3 src/check.py --replay
+\end{verbatim}
+The replay requires a completion response and the recorded visit count for each block.
+It uses the same search implementation.
+\end{document}

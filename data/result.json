@@ -1,0 +1,12 @@
+{
+  "sequence": "A362137",
+  "index": 7,
+  "order": 3947,
+  "scope": "Paley tournaments over finite fields",
+  "method": "C++ exhaustive search",
+  "prime_orders_excluded": 277,
+  "additional_prime_power_orders_excluded": 5,
+  "blocks": [3945, 164008],
+  "five_subset_visits": 1025445938,
+  "formal_verification": false
+}

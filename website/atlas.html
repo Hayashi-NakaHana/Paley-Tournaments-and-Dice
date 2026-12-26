@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Dice Atlas · Paley & Dice</title
+  ><link rel="stylesheet" href="katex/katex.min.css" />
+  <link rel="stylesheet" href="style.css" /><link
+    rel="stylesheet"
+    href="lab.css"
+  />
+  <script src="katex/katex.min.js"></script>
+  <script src="tools.js"></script>
+  <header>
+    <a class="brand" href="./">Paley <i>&amp;</i> Dice</a><a id="back"></a
+    ><button id="lang"></button>
+  </header>
+
+  <section id="atlas">
+    <div class="atlasTitle">
+      <h1 id="heading"></h1>
+      <span id="credit"></span>
+    </div>
+    <div id="shelf"></div>
+    <div id="scope"><span id="setSize"></span><span id="range"></span></div>
+    <div class="bench">
+      <div class="matchup">
+        <div class="picker">
+          <b id="nameA"></b><button id="prev">−</button
+          ><input id="die" type="number" min="0" /><button id="next">+</button>
+        </div>
+        <button id="reverse">⇄</button>
+        <div class="picker">
+          <b id="nameB"></b><button id="less">−</button
+          ><input id="other" type="number" min="0" /><button id="more">
+            +
+          </button>
+        </div>
+      </div>
+      <div class="atlasSplit">
+        <div id="heatWrap">
+          <canvas width="500" height="500" id="heat"></canvas><i id="axisY"></i
+          ><i id="axisX"></i>
+        </div>
+        <div id="summaryPair">
+          <h2 id="compare"></h2>
+          <div id="odds"></div>
+          <div class="balance"><i id="fraction"></i></div>
+          <div id="splitCounts"></div>
+          <div id="detail"></div>
+          <div id="hint"></div>
+          <a id="pair"></a>
+        </div>
+      </div>
+    </div>
+    <div class="atlasTitle">
+      <h2 id="faceTitle"></h2>
+      <div id="sides">
+        <button id="sideA"></button><button id="sideB"></button>
+      </div>
+    </div>
+    <div id="stats"></div>
+    <div class="findTools">
+      <input id="search" type="search" /><button id="copy"></button
+      ><a download id="save">TXT ↓</a>
+    </div>
+    <div id="labels"></div>
+    <div id="pager">
+      <button id="left">←</button><output id="page"></output
+      ><button id="right">→</button>
+    </div>
+  </section>
+  <script src="atlas.js"></script>
+</html>

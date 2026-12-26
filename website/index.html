@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paley Tournaments &amp; Dice</title>
+    <meta
+      name="description"
+      content="Explore a(7) = 3947, try nontransitive dice and compare head-to-head win probabilities."
+    />
+    <link rel="stylesheet" href="katex/katex.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <script src="katex/katex.min.js"></script>
+    <script src="tools.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="story.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top"
+        ><svg viewBox="0 0 40 40" width="38" aria-hidden="true">
+          <path d="M20 1 37 11V30L20 39 3 30V11Z" fill="#12635c" />
+          <path d="M20 39V20L3 11M20 20 37 11" fill="none" stroke="ivory" />
+          <g fill="ivory">
+            <circle cx="20" cy="11" r="3" />
+            <circle cx="11" cy="21" r="2" />
+            <circle cx="11" cy="28" r="2" />
+            <circle cx="29" cy="24" r="2.5" />
+          </g></svg
+        >Paley <i>&amp;</i> Dice</a
+      >
+      <nav>
+        <a class="primary" href="#pick" data-zh="从头读">Read</a
+        ><a href="atlas.html" class="atlaslink" data-zh="图鉴">Atlas</a>
+        <a href="#result" data-zh="研究结果">Result</a
+        ><a href="#play" data-zh="掷骰实验">Play</a
+        ><a href="#paper" data-zh="论文">Paper</a
+        ><a href="#data" data-zh="数据">Data</a>
+      </nav>
+      <button id="lang">简体中文</button>
+    </header>
+    <div class="rail">
+      <details>
+        <summary data-zh="☰　目录">☰　Contents</summary>
+        <div id="toc"></div>
+      </details>
+      <a href="atlas.html" class="atlaslink" data-zh="面值图鉴">Face labels</a
+      ><a href="#play" data-zh="游戏">Play</a>
+    </div>
+    <main id="top">
+      <div class="hero">
+        <div class="intro">
+          <small data-zh="组合数学　/　交互研究笔记"
+            >Combinatorics &nbsp; / &nbsp; Interactive research notes</small
+          >
+          <h1 data-zh="Paley 竞赛图<br>与<em>非传递骰子</em>">
+            Paley tournaments<br />&amp; <em>nontransitive dice</em>
+          </h1>
+          <p
+            data-zh="任意挑七枚骰子，我总能挑出第八枚，分别对上它们时都有超过一半的胜算。最小的 Paley 竞赛图需要多少个顶点？"
+          >
+            Pick any seven dice. I can choose an eighth that beats each of yours
+            more than half the time, one on one. How small can a Paley
+            tournament with this property be?
+          </p>
+          <div class="by" data-zh="林建华 (Jianhua Lin)　·　独立研究者">
+            Jianhua Lin &nbsp; · &nbsp; Independent Researcher
+          </div>
+          <div class="actions">
+            <a class="primary" href="#pick" data-zh="从三枚骰子开始 ↓"
+              >Start with three dice ↓</a
+            >
+            <a href="#play" data-zh="掷骰体验　↘">Try the dice　↘</a
+            ><a href="#result" data-zh="查看计算结果 ↓">Explore the result ↓</a>
+          </div>
+        </div>
+        <figure>
+          <svg
+            id="graph"
+            viewBox="0 0 500 500"
+            role="group"
+            aria-label="P7"
+          ></svg>
+          <figcaption id="graphText"></figcaption>
+        </figure>
+      </div>
+      <section id="result">
+        <small data-zh="A362137　/　计算结果"
+          >A362137　/　The computation</small
+        >
+        <h2 data-zh="七个对手，3947 个顶点">Seven opponents, 3947 vertices</h2>
+        <p
+          data-zh="每个顶点代表一枚骰子。若 i 单挑 j 的胜率超过 50%，就从 i 向 j 画箭头。性质 S₇ 要求任意七个顶点都有共同前驱，即一个能指向全部七点的顶点。"
+        >
+          Each vertex is a die. An arrow from i to j means i wins more than half
+          their rolls. Property S₇ asks that every seven vertices have a common
+          predecessor, a vertex with arrows to all seven.
+        </p>
+        <div class="strip" id="seq"></div>
+        <p
+          data-zh="本项目的计算结果为 a(7) = 3947。我们在 282 个更小的候选有限域中逐一找到了反例，并在 3947 阶完成 C++ 穷举。这个最小值仅针对 Paley 竞赛图。允许任意竞赛图时，3947 是上界。"
+        >
+          Our computation gives <b>a(7) = 3947</b>. We found a counterexample in
+          each of 282 smaller eligible fields and completed the C++ search at
+          3947. This minimum applies to Paley tournaments. For unrestricted
+          tournaments it gives an upper bound.
+        </p>
+        <p class="note">
+          <a href="https://oeis.org/A362137">OEIS A362137 ↗</a> ·
+          <span data-zh="此处列出的是本项目提出的扩展。"
+            >Proposed extension.
+          </span>
+        </p>
+      </section>
+      <section id="play">
+        <small data-zh="✦　/　互动实验">✦　/　Dice laboratory</small>
+        <h2 data-zh="最后选，能克制每位对手吗？">
+          Can the last pick beat each opponent?
+        </h2>
+        <p
+          data-zh="每局每人独立掷一次，用同一轮点数逐对比较。所有骰子期望相等，编号从 0 开始。"
+        >
+          Each player rolls once per round. Compare those rolls in every
+          head-to-head matchup. All dice in a set have the same mean. IDs start
+          at 0.
+        </p>
+        <div class="panel">
+          <div class="modes">
+            <button id="challenge" aria-pressed="true" data-zh="电脑最后选">
+              Computer picks last</button
+            ><button id="free" aria-pressed="false" data-zh="我选全部">
+              Pick every die
+            </button>
+          </div>
+          <div id="gameLegend" data-zh="选择人数 · 下方数字为可选骰子总数">
+            Players · set size below
+          </div>
+          <div id="variants"></div>
+          <select hidden id="players"></select>
+          <div id="strat">
+            <div class="setupTitle" data-zh="电脑选骰策略">
+              Computer strategy
+            </div>
+            <div id="strategy"></div>
+          </div>
+          <div class="roundSetup">
+            <label id="roundLabel" for="rounds" data-zh="局数">Rounds</label>
+            <input
+              type="range"
+              id="roundSlider"
+              min="100"
+              max="100000"
+              step="1"
+              value="1000"
+              aria-labelledby="roundLabel"
+            />
+            <input
+              type="number"
+              id="rounds"
+              min="100"
+              max="100000"
+              step="1"
+              value="1000"
+              required
+              inputmode="numeric"
+            />
+          </div>
+          <div class="meta">
+            <span id="info"></span
+            ><button id="shuffle" data-zh="↻ 随机选骰">↻ Shuffle picks</button>
+          </div>
+          <div id="choices"></div>
+          <div id="status" aria-live="polite"></div>
+          <div id="gameControls" class="controlsLine">
+            <div class="keys"></div>
+            <div class="rates"></div>
+            <progress
+              id="gameMeter"
+              value="0"
+              max="1"
+              aria-labelledby="progress"
+            ></progress
+            ><output id="progress"></output>
+          </div>
+          <div id="tray"></div>
+          <div class="row gameLinks">
+            <a id="share" data-zh="选骰链接">Link to picks</a
+            ><a target="_blank" id="inspect"></a>
+          </div>
+          <div id="results"></div>
+        </div>
+        <p
+          class="note"
+          data-zh="绿色表示胜率高于 50%，橘红色表示低于 50%。颜色越深，偏离 50% 越远。灰色表示持平，对角线留空。"
+        >
+          Green is above 50%, orange below. Darker shades mark larger deviations
+          from 50%. Gray means even odds. The diagonal stays blank.
+        </p>
+      </section>
+      <section id="paper">
+<small data-zh="I　/　英文预印本">I　/　Preprint</small>
+<h2>The smallest Paley tournament with Schütte’s property S₇</h2>
+<p data-zh="林建华 · 英文版 · 6 页">Jianhua Lin · 6 pages</p>
+<div class="links"><a class="primary" href="paper/main.pdf" data-zh="阅读英文论文 ↗">Read the paper ↗</a><a href="https://github.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/tree/main/proof/paper" data-zh="论文源码">TeX source</a><a href="https://github.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice">GitHub ↗</a></div>
+<ol>
+<li data-zh="七个顶点的共同前驱与主结果">Seven vertices with a common predecessor</li>
+<li data-zh="用反例排除更小的有限域">Excluding smaller fields</li>
+<li data-zh="如何选取五个顶点以缩小搜索范围">Choosing five vertices</li>
+<li data-zh="3947 阶的穷举搜索">The search at order 3947</li>
+<li data-zh="构造数学期望相等的骰子">Dice with equal means</li></ol>
+<p class="note" data-zh="附录给出了复核计算的命令。本文尚未经过独立评审，Lean 形式化仍在规划中。">The appendix gives commands to reproduce the finite checks. Independent review is pending. Lean formalization is planned.</p>
+</section>
+      <section id="data">
+        <small data-zh="II　/　数据与来源">II　/　Data &amp; credits</small>
+        <h2 data-zh="查看实际面值">Inspect the face labels</h2>
+        <p
+          data-zh="3947 枚骰子各有 1873 个面，每枚面值和均为 6,923,312,693。共核对 7,787,431 对。面数最优性尚未证明。"
+        >
+          The 3947 dice have 1873 faces each. Each row sums to 6,923,312,693. We
+          verified all 7,787,431 pairs. Face-count optimality remains open.
+        </p>
+        <div class="links">
+          <a id="download" download data-zh="下载骰子 TXT · 58 MB"
+            >Dice TXT · 58 MB</a
+          ><a id="source" data-zh="计算记录">Run record</a
+          ><a id="primes" data-zh="素数阶反例">Prime witnesses</a
+          ><a id="powers" data-zh="扩域反例">Extension fields</a>
+        </div>
+        <p
+          class="note"
+          data-zh="可玩示例包括三骰循环、van Deventer 的七骰和 Purcell 表 7 的十九骰。67、331、1163 阶取自 SteefCoder 的列次序，已重新赋值使期望相等。3947 阶为林建华的构造。未声称各组面数为世界纪录。"
+        >
+          Play the three-die cycle, van Deventer’s seven dice and Purcell’s
+          Table 7. For 67, 331 and 1163 we relabeled SteefCoder’s orders to
+          equalize means. The 3947 set is by Jianhua Lin. No global face-count
+          records are claimed.
+        </p>
+        <div class="links">
+          <a href="https://doi.org/10.1080/00029890.2023.2178218">Purcell ↗</a
+          ><a href="https://github.com/YouhuaLi/Intransitive_dice"
+            >Youhua Li ↗</a
+          ><a
+            href="https://github.com/SteefCoder/nontransitive-dice/tree/42eb35998dff284a7852084a4422971bd167b7b9/tournaments/n-player/best_results"
+            >SteefCoder ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      Jianhua Lin ·
+      <a href="mailto:hayasi25252@outlook.com">hayasi25252@outlook.com</a>
+      <a href="#top">↑</a>
+    </footer>
+  </body>
+</html>
