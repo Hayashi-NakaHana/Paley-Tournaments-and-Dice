@@ -6,7 +6,7 @@
 
 **林建华 (Jianhua Lin)** · 独立研究者 · [hayasi25252@outlook.com](mailto:hayasi25252@outlook.com)
 
-从 3947 枚骰子中任挑七枚，总能找到另一枚骰子，与它们分别单挑时胜率都超过一半。最微弱的一组优势只有一个胜局之差，双方共 3,508,129 种等可能的面值组合。
+从 3947 枚骰子中任挑七枚，总能找到另一枚骰子，分别战胜它们的概率都超过一半。这里的每枚骰子有 **445 个等概率面**，期望都是 **879,034**。例如 [533 号和 235 号](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235&lang=zh) 之间的 198,025 种等可能结果中，前者赢 99,013 次，后者赢 99,012 次。
 
 ## 计算结果
 
@@ -23,7 +23,8 @@
 | [素数阶反例](data/prime-counterexamples.csv) | 277 个无共同前驱的七元组 |
 | [其他素数幂阶反例](data/prime-power-counterexamples.json) | 27、243、343、1331、2187 |
 | [3947 阶记录](data/result.json) | C++ 穷举完成 167,953 个区间，累计访问 1,025,445,938 次五元组 |
-| [骰子构造](dice/3947x1873/) | 3947 枚等期望骰子，每枚 1873 面，已核验全部对局 |
+| [445 面构造](Dice/3947x445/) | 3947 枚等期望骰子，全部 7,787,431 对的胜负均符合 Paley 方向 |
+| [1873 面构造](Dice/3947x1873/) | 英文预印本引用的原始构造 |
 
 正面结果来自 C++ 穷举。另一路 SAT 搜索没有独立完成。[英文论文](proof/paper/main.pdf)介绍了搜索方法。[Lean 形式化](proof/lean/)尚在规划中。目前没有形式化证书，也没有声称使用第二套独立实现完成正面复核。
 
@@ -34,11 +35,11 @@
 ```sh
 shasum -a 256 -c data/SHA256SUMS
 python3 src/check.py
-c++ -std=c++17 -O3 src/verify-dice.cpp -o verify-dice
-./verify-dice < dice/3947x1873/dice-3947x1873.txt
+sh src/dice/3947x445/verify.sh
+sh src/dice/3947x445/reproduce.sh
 ```
 
-快速检查覆盖全部 282 个较小阶数的反例和计算区间索引。骰子验证器依次输出每枚面值和、最低与最高优势胜局数、最大面值。预期输出为 `6923312693 1754065 1754106 7439799`。
+快速检查覆盖全部 282 个较小阶数的反例和分块索引。`verify.sh` 直接读取 445 面的完整面值表，核对每枚面值和、全局互异性以及每一对的实际胜局数，并与[验证记录](data/verification-3947x445.json)逐项比较。`reproduce.sh` 从保存的顺序重建面值表，逐字节核对结果。两者均可离线运行。
 
 完整复算使用原引擎，可能需要数小时以上。每个区间都要完成并与原记录逐一比对。
 
@@ -51,7 +52,11 @@ python3 src/check.py --replay
 
 ## 骰子与互动网页
 
-[骰子档案](dice/)收录作者的精选构造。后续获得更少面数时仍保留历史版本。比较时考虑等期望、全局互异正整数和每面等概率，满足对应 Schütte 性质即可。1873 面是可行上界，尚未确认全球最优。
+[445 面构造](Dice/3947x445/)从 [Youhua Li 的 481 面数据](https://github.com/YouhuaLi/Intransitive_dice/blob/78d15b7f848c91f0906b07307c02ebafe8d0bedd/best_results/paley_3947_481.txt)出发，结合模拟退火、局部重排与等和调整。每枚面值和都是 391,170,130。全表有 1,756,415 个互不相同的正整数。445 面给出可行上界，面数的最小值尚未确定。
+
+比较两枚骰子需要统计全部 445² 种掷骰结果。将各自面值升序排列后只比较同一列，会让 3,154,356 对骰子的胜负方向颠倒。[下载面值表](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x445/dice-3947x445.txt)或直接查看[示例对局](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235&lang=zh)。
+
+英文预印本描述了较早的 [1873 面构造](Dice/3947x1873/)。复现附录时，请使用现在的路径 `Dice/3947x1873/dice-3947x1873.txt`，注意首字母 D 大写。
 
 运行以下命令后打开[本地网页](http://127.0.0.1:8047/)。
 
@@ -62,13 +67,15 @@ python3 -m http.server 8047 --directory _site --bind 127.0.0.1
 
 部署时将 GitHub Pages 来源设为 GitHub Actions。[网页](website/)提供中英文切换、两种选骰模式、四种电脑策略。骰子从 0 编号。可对照理论值和模拟值观察单挑胜率、多人夺冠率和期望排名。分别克制其他人不保证多人同掷时夺冠。
 
-14 章互动讲解从三枚骰子的循环克制开始，直到 3947 阶竞赛图。在部署后的网站打开 `atlas.html?q=3947&die=0&vs=1&lang=zh` 可查阅面值。构建时每 16 枚分组，图鉴按需加载。游戏在主页的 `#play`。
+互动讲解从三枚骰子的循环克制开始，直到 3947 阶竞赛图。在部署后的网站打开 `atlas.html?q=3947&die=533&vs=235&lang=zh` 可查阅面值。构建时每 16 枚分组，图鉴按需加载。游戏在主页的 `#play`。
 
 七骰例来自 M. Oskar van Deventer，十九骰数据取自 [Michael Purcell 表 7](https://doi.org/10.1080/00029890.2023.2178218)。通过 [Youhua Li 的汇总](https://github.com/YouhuaLi/Intransitive_dice) 找到 [SteefCoder 的 FAS 构造](https://github.com/SteefCoder/nontransitive-dice/tree/42eb35998dff284a7852084a4422971bd167b7b9/tournaments/n-player/best_results)。网页保留 67、331、1163 阶各列的相对次序，重新分配整数面值使期望相等。运行 `node website/verify.mjs` 可以检查六组小规模数据。网页展示参考 [Greedy Queens](https://greedyqueens.com/)。
 
 ## 搜索程序
 
-[英文版搜索命令](README.md#search-tools)列出了生成与压缩步骤。建议使用 Python 3.11 虚拟环境、gzip 和[指定的依赖版本](src/dice/requirements.txt)。可从已有排列模板开始，也可以重新退火搜索。优化程序单轮上限约 8 小时，输出到 `work/search`。原始设置会跳过错误对局超过 45,000 对的候选。随机搜索无法保证重新得到完全相同的面值或面数。
+445 面构造的[搜索代码](src/dice/3947x445/search.cpp)和[使用方法](src/dice/3947x445/#exploring-other-face-counts)可从保存的顺序继续搜索。以下说明针对预印本的 1873 面路线。
+
+[英文版搜索命令](README.md#original-1873-face-search)列出了生成与压缩步骤。建议使用 Python 3.11 虚拟环境、gzip 和[指定的依赖版本](src/dice/requirements.txt)。可从已有排列模板开始，也可以重新退火搜索。优化程序单轮上限约 8 小时，输出到 `work/search`。原始设置会跳过错误对局超过 45,000 对的候选。随机搜索无法保证重新得到完全相同的面值或面数。
 
 ## 致谢及许可
 

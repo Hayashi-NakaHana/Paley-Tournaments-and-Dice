@@ -2,7 +2,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'proof/paper/main.pdf', 'data/**', 'dice/**', 'src/site.py', '.github/workflows/pages.yml']
+    paths: ['website/**', 'proof/paper/main.pdf', 'data/**', 'Dice/**', 'src/site.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - run: node website/verify.mjs && python3 src/site.py
+      - run: python3 src/site.py && node website/verify.mjs --built
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

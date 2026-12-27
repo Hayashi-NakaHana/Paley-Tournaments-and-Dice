@@ -6,7 +6,7 @@ English · [简体中文](readme_zh.md)
 
 **Jianhua Lin** · Independent Researcher · [hayasi25252@outlook.com](mailto:hayasi25252@outlook.com)
 
-Pick seven of the 3947 dice. There is always another die that beats each of them individually with probability greater than one half. The advantage can be as small as one extra winning outcome in 3,508,129 rolls of a pair, counting all possible combinations.
+Pick any seven of the 3947 dice. Another die beats each of them individually with probability greater than one half. Each die has **445 equiprobable faces** and mean **879,034**. For example, [die 533 against die 235](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235) wins 99,013 of the 198,025 possible outcomes and loses 99,012.
 
 ## Computational result
 
@@ -23,7 +23,8 @@ For a finite field of order q congruent to 3 modulo 4, draw an arrow from i to j
 | [Prime orders](data/prime-counterexamples.csv) | 277 explicit seven-sets with no common predecessor |
 | [Other prime powers](data/prime-power-counterexamples.json) | 27, 243, 343, 1331 and 2187 |
 | [Order 3947](data/result.json) | C++ search completed 167,953 blocks with 1,025,445,938 five-set visits |
-| [Dice](dice/3947x1873/) | 3947 equal-mean dice, 1873 faces each, all pairs verified |
+| [445-face construction](Dice/3947x445/) | All 7,787,431 pairs of equal-mean dice realize the prescribed Paley directions |
+| [1873-face construction](Dice/3947x1873/) | Original table cited in the English preprint |
 
 The positive result comes from the C++ search. The separate SAT search did not complete. The [English manuscript](proof/paper/main.pdf) describes the search. [Lean formalization](proof/lean/) is planned. No formal certificate or independent implementation of the positive search is claimed.
 
@@ -34,11 +35,11 @@ Run from the repository root with Python 3.9+ and a C++17 compiler. Keep Python 
 ```sh
 shasum -a 256 -c data/SHA256SUMS
 python3 src/check.py
-c++ -std=c++17 -O3 src/verify-dice.cpp -o verify-dice
-./verify-dice < dice/3947x1873/dice-3947x1873.txt
+sh src/dice/3947x445/verify.sh
+sh src/dice/3947x445/reproduce.sh
 ```
 
-The quick check verifies all 282 smaller orders and checks the block index. The dice checker reports the common sum, smallest and largest favored win counts, and largest label. Expect `6923312693 1754065 1754106 7439799`.
+The quick check covers the 282 smaller orders and the block index. `verify.sh` reads the 445-face table, checks the sums, global distinctness and all pairwise win counts, and compares the result with the [recorded histogram](data/verification-3947x445.json). `reproduce.sh` rebuilds the table from the saved order and checks it byte for byte. Both scripts run offline.
 
 To repeat the entire positive search, allow many hours. The replay uses the original engine. Each block must finish with the recorded visit count.
 
@@ -51,7 +52,11 @@ The manual **Full C++ replay** workflow divides the same work into 16 shards. Al
 
 ## Dice and interactive companion
 
-The [dice archive](dice/) retains selected personal constructions, including historical entries when improved. Equal means, distinct positive labels and equal face probabilities matter when comparing constructions. Any tournament satisfying the required Schütte property qualifies. The 1873-face result is an upper bound. No global face-count record is asserted.
+The [445-face construction](Dice/3947x445/) starts from [Youhua Li’s 481-face table](https://github.com/YouhuaLi/Intransitive_dice/blob/78d15b7f848c91f0906b07307c02ebafe8d0bedd/best_results/paley_3947_481.txt) and uses simulated annealing, local reordering and a final equal-sum adjustment. Every die sums to 391,170,130. All 1,756,415 labels are distinct positive integers. This gives an upper bound of 445 faces. The minimum is open.
+
+Count all 445² outcomes when comparing dice. Comparing only the corresponding entries of two sorted rows reverses the winner in 3,154,356 pairs. [Download the table](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x445/dice-3947x445.txt) or [inspect an example](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235).
+
+The English preprint describes the earlier [1873-face construction](Dice/3947x1873/). For the appendix command use the current path `Dice/3947x1873/dice-3947x1873.txt` with an uppercase D.
 
 To run the bilingual simulation locally, use the following commands and open [localhost](http://127.0.0.1:8047/).
 
@@ -62,11 +67,15 @@ python3 -m http.server 8047 --directory _site --bind 127.0.0.1
 
 Select **GitHub Actions** as the Pages source for deployment. [Website](website/) contains the English and Chinese interface, two selection modes, four computer strategies and theoretical and observed statistics. All die IDs start at 0. A pairwise advantage does not guarantee first place.
 
-The 14 interactive chapters run from a three-die cycle to the 3947-vertex graph. Open `atlas.html?q=3947&die=0&vs=1` on the built site to inspect labels. The build generates groups of 16 rows for on-demand access. The game runs on the main page at `#play`.
+The interactive chapters run from a three-die cycle to the 3947-vertex graph. Open `atlas.html?q=3947&die=533&vs=235` on the built site to inspect labels. The atlas loads 16 rows at a time. The game runs on the main page at `#play`.
 
 The seven-die example is due to M. Oskar van Deventer. The 19-die data follow [Michael Purcell, Table 7](https://doi.org/10.1080/00029890.2023.2178218). The examples for 67, 331 and 1163 preserve the column orders from [SteefCoder’s FAS results](https://github.com/SteefCoder/nontransitive-dice/tree/42eb35998dff284a7852084a4422971bd167b7b9/tournaments/n-player/best_results), located through [Youhua Li’s survey](https://github.com/YouhuaLi/Intransitive_dice). We assigned new integer labels to equalize means. Run `node website/verify.mjs` for the six smaller tables. [Greedy Queens](https://greedyqueens.com/) inspired the interactive presentation.
 
 ## Search tools
+
+For the 445-face result, see the [C++ solver](src/dice/3947x445/search.cpp) and [instructions for continuing the search](src/dice/3947x445/#exploring-other-face-counts).
+
+### Original 1873-face search
 
 For a new stochastic run use Python 3.11, gzip and [the pinned packages](src/dice/requirements.txt) in a virtual environment. The recorded template allows a restart without repeating annealing. The optimizer runs for up to eight hours and writes only in `work/search`. Search parameters include a 45,000-defect cutoff. A new search can produce different labels or stop at a different face count.
 

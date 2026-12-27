@@ -23,31 +23,39 @@ version_assets("app.js", ["game.js"])
 version_assets("index.html", ["app.js", "tools.js", "story.js", "lab.css", "style.css"])
 version_assets("atlas.html", ["atlas.js", "tools.js", "lab.css", "style.css"])
 
-file = Path("dice/3947x1873/dice-3947x1873.txt")
+report = json.loads((site / "data/verification-3947x445.json").read_text())
+count, faces = report["dice"], report["faces"]
+assert report["status"] == "PASS" and (count, faces) == (3947, 445)
+assert array.array("I").itemsize == 4
+file = Path(f"Dice/{count}x{faces}/dice-{count}x{faces}.txt")
 (site / file).parent.mkdir(exist_ok=True, parents=True)
 shutil.copyfile(root / file, site / file)
-with open(root / file) as src, open(site / "3947.bin", "wb") as out:
+binary = site / f"{count}x{faces}.bin"
+with open(root / file) as src, binary.open("wb") as out:
     n = 0
+    total = 0
     for line in src:
         if line.startswith(">"):
-            assert out.tell() == n * 1873 * 4 and int(line[1:]) == n
+            assert out.tell() == n * faces * 4 and int(line[1:]) == n
+            assert not n or total == report["sum"]
+            total = 0
             n += 1
         else:
             a = array.array("I", map(int, line.split()))
+            total += sum(a)
             if sys.byteorder != "little":
                 a.byteswap()
             a.tofile(out)
-    assert n == 3947 and out.tell() == n * 1873 * 4
+    assert total == report["sum"] and n == count and out.tell() == n * faces * 4
 for q in (3, 7, 19, 67, 331, 1163):
     rows = json.loads((site / f"{q}.json").read_text())
     assert len(rows) == q and len(set(map(sum, rows))) == 1
     assert len(set(map(len, rows))) == 1 and all(row == sorted(row) for row in rows)
     assert len(set(x for row in rows for x in row)) == q * len(rows[0])
-print("Site ready in _site/")
-
 # Small independent chunks for deep links into the atlas.
-chunks = site / "rows"
-chunks.mkdir(exist_ok=True)
-with (site / "3947.bin").open("rb") as stream:
-    for i in range(0, 3947, 16):
-        (chunks / f"{i // 16}.bin").write_bytes(stream.read(16 * 1873 * 4))
+chunks = site / "rows" / binary.stem
+chunks.mkdir(parents=True, exist_ok=True)
+with binary.open("rb") as stream:
+    for i in range(0, count, 16):
+        (chunks / f"{i // 16}.bin").write_bytes(stream.read(16 * faces * 4))
+print(f"Site ready in _site/ with {count} dice of {faces} faces")

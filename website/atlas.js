@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id),
   zh = params.get("lang") === "zh",
   L = (a, b) => (zh ? b : a),
   qs = [3, 7, 19, 67, 331, 1163, 3947],
-  ms = [3, 3, 5, 13, 53, 185, 1873],
+  ms = [3, 3, 5, 13, 53, 185, 445],
   cache = new Map();
 let q = qs.includes(+params.get("q")) ? +params.get("q") : 7,
   idx = 0,
@@ -76,7 +76,7 @@ function select(id) {
 }
 async function row(id) {
   let big = q === 3947,
-    url = big ? "rows/" + (id >> 4) + ".bin" : q + ".json";
+    url = big ? "rows/3947x445/" + (id >> 4) + ".bin" : q + ".json";
   if (!cache.has(url))
     cache.set(
       url,
@@ -89,8 +89,9 @@ async function row(id) {
   return big ? readRow(data, id) : data[id];
 }
 function readRow(data, id) {
-  let d = new DataView(data, (id % 16) * 7492);
-  return Array.from({ length: 1873 }, (_, i) => d.getUint32(i * 4, true));
+  const m = ms[qs.indexOf(3947)];
+  const d = new DataView(data, (id % 16) * m * 4, m * 4);
+  return Array.from({ length: m }, (_, i) => d.getUint32(i * 4, true));
 }
 async function load() {
   const t = ++token,
@@ -160,7 +161,9 @@ async function load() {
       $("sideB").setAttribute("aria-pressed", !!side);
       $("stats").innerHTML =
         eq`\sum x_k=${sum}` +
-        eq`\mathbb E[D_{${id}}]=\frac{${sum}}{${m}}` +
+        (sum % m === 0
+          ? eq`\mathbb E[D_{${id}}]=${sum / m}`
+          : eq`\mathbb E[D_{${id}}]=\frac{${sum}}{${m}}`) +
         eq`\min=${faces[0]}` +
         eq`\max=${faces.at(-1)}`;
       $("search").value = "";

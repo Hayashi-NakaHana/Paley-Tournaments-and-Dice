@@ -1,17 +1,19 @@
 let sets = new Map();
 async function dataset(q) {
   if (sets.has(q)) return sets.get(q);
-  let r = await fetch(q === 3947 ? "3947.bin" : q + ".json");
+  const m = 445;
+  let r = await fetch(q === 3947 ? q + "x" + m + ".bin" : q + ".json");
   let data;
   if (q !== 3947) data = await r.json();
   else if (r.ok && !r.headers.get("Content-Type")?.includes("html")) {
     const raw = new Uint32Array(await r.arrayBuffer());
-    if (raw.length !== 3947 * 1873) throw Error("binary");
+    if (raw.length !== q * m) throw Error("binary");
     data = Array.from({ length: q }, (_, i) =>
-      raw.subarray(i * 1873, (i + 1) * 1873),
+      raw.subarray(i * m, (i + 1) * m),
     );
   } else {
-    r = await fetch("../dice/3947x1873/dice-3947x1873.txt");
+    const base = self.location.pathname.includes("/website/") ? "../" : "./";
+    r = await fetch(base + "Dice/3947x445/dice-3947x445.txt");
     if (!r.ok) throw Error("data");
     data = (await r.text())
       .trim()
@@ -19,7 +21,7 @@ async function dataset(q) {
       .slice(1)
       .map((s) => Uint32Array.from(s.trim().split(/\s+/), Number));
   }
-  if (data.length !== q || data.some((a) => a.length !== data[0].length))
+  if (data.length !== q || data.some((a) => a.length !== (q === 3947 ? m : data[0].length)))
     throw Error("length");
   sets.set(q, data);
   return data;

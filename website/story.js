@@ -1118,20 +1118,20 @@ chapter(
   "18",
   L("A very small advantage", "微小但严格的优势"),
   L(
-    "We searched for layer orders, used CP-SAT to remove layers, then adjusted labels to equalize sums. Across all 7,787,431 pairs the favorite wins between 1,754,065 and 1,754,106 of 3,508,129 outcomes. On the closest edge the margin is a single outcome. Run a sample below.",
-    "我们搜索分层排列，用 CP-SAT 尝试删层，再调整面值使总和相等。全部 7,787,431 对中，优势方在 3,508,129 种结果中赢 1,754,065 至 1,754,106 次。最接近的一对只多赢一种结果。试试模拟这条最接近的边。",
+    "We used simulated annealing to move faces across the original layer boundaries, then adjusted the labels to equalize the sums. With 445 faces per die, two independent rolls give 198,025 outcomes. Across all 7,787,431 pairs the favorite wins between 99,013 and 99,020 of them.",
+    "我们用模拟退火让面值跨越原来的层，再调整面值，使所有骰子的面值和相等。每枚骰子有 445 个面，两枚分别掷一次，共有 198,025 种等概率结果。在全部 7,787,431 对骰子中，优势方赢 99,013 至 99,020 次。",
   ),
   '<div class="row">' +
     `<h3 id="sample">${L("Simulate 100,000 games", "模拟十万局")}</h3>` +
     '<output id="empirical"></output></div><p class="note">' +
     L(
-      "Short runs can easily favor the other die. The construction gives an upper bound of 1873 faces. Minimality remains open here.",
-      "短期模拟很容易让另一方领先。1873 面是这项构造给出的上界，我们尚未证明最优。",
+      "Die 533 wins only 220 of the 445 aligned comparisons against die 235. Counting all pairs of faces reverses the verdict. Open the atlas to see why.",
+      "将面值分别排序，只比较同一列，533 号在 445 列中仅赢 220 列。把所有面值组合都算进去，胜负就反过来了。可以打开图鉴查看具体面值。",
     ) +
     '</p><a href="' +
-    atlas(3947, 0) +
+    atlas(3947, 533, 235) +
     '">' +
-    L("Browse all 3947 dice", "查看全部 3947 枚骰子") +
+    L("Inspect dice 533 and 235", "查看 533 号和 235 号") +
     " ↗</a>",
   true,
 );
@@ -1168,7 +1168,7 @@ function sampleRun() {
   sampleWins = [0];
   let n = 0;
   for (let i = 1; i <= 100000; i++) {
-    n += Math.random() < 1754065 / 3508129;
+    n += Math.random() < 99013 / 198025;
     if (i % 1000 === 0) sampleWins.push(n);
   }
   trial.jump(0);
@@ -1238,8 +1238,8 @@ beforeLab(
 );
 beforeLab(
   "construction",
-  "In 100,000 trials the favorite expects just 0.014 wins above half, while the standard deviation is about 158 wins. A simulation can easily favor the weaker die.",
-  "最接近的一对胜负次数分别为 1,754,065 和 1,754,064。掷十万局，优势方的期望胜局数只比五万多约 0.014 局。胜局数的标准差却约为 @\\sqrt{100000/4}\\approx158@ 局。短期领先的一方完全可能是理论弱者，所以验证箭头时必须精确计数。",
+  "Die 533 beats die 235 by just one outcome, with 99,013 wins and 99,012 losses. In 100,000 trials its expected win count is about 50,000.252, with a standard deviation of about 158. Either die can easily lead in the simulation.",
+  "533 号对 235 号有 99,013 种胜局、99,012 种负局，只差一种结果。掷十万局，533 号的期望胜局数约为 50,000.252，标准差却约为 @\\sqrt{100000/4}\\approx158@ 局。模拟时，双方都有可能领先。",
 );
 // Two rankings per edge. A gap at the top of the final ranking makes the sums unequal.
 {

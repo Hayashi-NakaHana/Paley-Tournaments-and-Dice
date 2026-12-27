@@ -208,33 +208,36 @@
 <li data-zh="用反例排除更小的有限域">Excluding smaller fields</li>
 <li data-zh="如何选取五个顶点以缩小搜索范围">Choosing five vertices</li>
 <li data-zh="3947 阶的穷举搜索">The search at order 3947</li>
-<li data-zh="构造数学期望相等的骰子">Dice with equal means</li></ol>
+<li data-zh="构造数学期望相等的 1873 面骰子">Equal-mean dice with 1873 faces</li></ol>
 <p class="note" data-zh="附录给出了复核计算的命令。本文尚未经过独立评审，Lean 形式化仍在规划中。">The appendix gives commands to reproduce the finite checks. Independent review is pending. Lean formalization is planned.</p>
 </section>
       <section id="data">
         <small data-zh="II　/　数据与来源">II　/　Data &amp; credits</small>
         <h2 data-zh="查看实际面值">Inspect the face labels</h2>
         <p
-          data-zh="3947 枚骰子各有 1873 个面，每枚面值和均为 6,923,312,693。共核对 7,787,431 对。面数最优性尚未证明。"
+          data-zh="这里的游戏和图鉴使用新的 445 面构造。3947 枚骰子的面值和都是 391,170,130，数学期望都是 879,034。全部 7,787,431 对都已经核对。最少需要多少面仍未确定。"
         >
-          The 3947 dice have 1873 faces each. Each row sums to 6,923,312,693. We
-          verified all 7,787,431 pairs. Face-count optimality remains open.
+          The game and atlas use the new 445-face construction. Each of the
+          3947 dice has sum 391,170,130 and mean 879,034. We checked all
+          7,787,431 pairs. The minimum face count remains open.
         </p>
         <div class="links">
-          <a id="download" download data-zh="下载骰子 TXT · 58 MB"
-            >Dice TXT · 58 MB</a
-          ><a id="source" data-zh="计算记录">Run record</a
+          <a id="download" download data-zh="445 面表 · TXT · 13 MB"
+            >445 faces · TXT · 13 MB</a
+          ><a id="diceAudit" data-zh="骰子验证报告">Dice verification</a
+          ><a href="https://github.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/tree/main/Dice" data-zh="两套面值表 ↗">Both tables ↗</a
+          ><a id="source" data-zh="竞赛图计算记录">Tournament run</a
           ><a id="primes" data-zh="素数阶反例">Prime witnesses</a
           ><a id="powers" data-zh="扩域反例">Extension fields</a>
         </div>
         <p
           class="note"
-          data-zh="可玩示例包括三骰循环、van Deventer 的七骰和 Purcell 表 7 的十九骰。67、331、1163 阶取自 SteefCoder 的列次序，已重新赋值使期望相等。3947 阶为林建华的构造。未声称各组面数为世界纪录。"
+          data-zh="可玩示例包括三骰循环、van Deventer 的七骰和 Purcell 表 7 的十九骰。67、331、1163 阶取自 SteefCoder 的列次序，已重新赋值使期望相等。林建华以李有华的 481 面表为起点，得到了 3947 枚骰子的 445 面构造。"
         >
           Play the three-die cycle, van Deventer’s seven dice and Purcell’s
           Table 7. For 67, 331 and 1163 we relabeled SteefCoder’s orders to
-          equalize means. The 3947 set is by Jianhua Lin. No global face-count
-          records are claimed.
+          equalize means. Jianhua Lin built the 445-face set for 3947 dice
+          starting from Youhua Li’s 481-face table.
         </p>
         <div class="links">
           <a href="https://doi.org/10.1080/00029890.2023.2178218">Purcell ↗</a

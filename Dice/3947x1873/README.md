@@ -1,5 +1,7 @@
 # 3947 × 1873
 
+This is the table used in the [English preprint](../../proof/paper/main.pdf). The interactive companion now uses the [445-face construction](../3947x445/).
+
 ## Construction Information
 
 Jianhua Lin · 22 December 2026 · Eight players · Paley tournament of order 3947
@@ -23,4 +25,11 @@ The search started from permutations related by multiplication by nonzero square
 | Maximum favored win probability | 1754106 / 3508129 |
 | Pairs checked | 7,787,431 |
 
-Die i beats j when j − i is a nonzero square modulo 3947. Each probability compares just two dice. See the [verification commands](../../README.md#verification).
+Die i beats j when j − i is a nonzero square modulo 3947. Each probability compares just two dice. From the repository root, run the original layer-specific check. The repository now uses an uppercase `D` in `Dice/`. Use the path below for the command in the preprint’s appendix.
+
+```sh
+c++ -std=c++17 -O3 src/verify-dice.cpp -o verify-dice
+./verify-dice < Dice/3947x1873/dice-3947x1873.txt
+```
+
+The expected output is `6923312693 1754065 1754106 7439799`.

@@ -39,3 +39,48 @@ for (const p of [3, 7, 19, 67, 331, 1163]) {
   }
   console.log(p, m, "PASS");
 }
+
+// Exercise the published binary, all atlas chunks, and the text fallback.
+if (process.argv.includes("--built")) {
+  const root = new URL("../_site/", import.meta.url);
+  const read = (name) => fs.readFileSync(new URL(name, root));
+  const report = JSON.parse(read("data/verification-3947x445.json"));
+  const { dice: n, faces: m, example } = report;
+  const binary = read("3947x445.bin");
+  assert.equal(binary.length, n * m * 4);
+  for (let i = 0; i < n; i += 16) {
+    const chunk = read(`rows/3947x445/${i / 16}.bin`);
+    assert.deepEqual(chunk, binary.subarray(i * m * 4, (i + 16) * m * 4));
+  }
+  const worker = new Script(read("game.js").toString() + "\n;({dataset,wins,prepare})");
+  for (const useText of [false, true]) {
+    const context = {
+      self: {location: {pathname: "/Paley-Tournaments-and-Dice/game.js"}},
+      fetch: async (name) => {
+        if (useText && name.endsWith(".bin")) return {ok: false};
+        const content = read(name);
+        return {
+          ok: true, headers: {get: () => null},
+          text: async () => content.toString(),
+          arrayBuffer: async () => Uint8Array.from(content).buffer,
+        };
+      },
+    };
+    const {dataset, wins, prepare} = worker.runInNewContext(context);
+    const rows = await dataset(n);
+    assert.equal(rows.length, n);
+    for (const [i, row] of rows.entries()) {
+      assert.equal(row.length, m);
+      assert.equal(row.reduce((a,b) => a+b), report.sum);
+      if (useText) {
+        for (let j = 0; j < m; j++)
+          assert.equal(row[j], binary.readUInt32LE((i * m + j) * 4));
+      }
+    }
+    assert.equal(wins(rows[example.winner], rows[example.loser]), example.allWins);
+    const choice = prepare(rows, [0,1,2,3,4,5,6], true, 1);
+    assert.equal(choice.ids.length, 8);
+    assert(choice.theory[7].pair.slice(0, 7).every((x) => x > 0.5));
+  }
+  console.log(n, m, "PASS · atlas chunks, worker, TXT fallback and eight-player selection");
+}

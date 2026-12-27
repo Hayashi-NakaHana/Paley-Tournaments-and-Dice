@@ -19,7 +19,7 @@ $("lang").onclick = () =>
     }) +
     location.hash);
 const sets = [1, 3, 7, 19, 67, 331, 1163, 3947],
-  faces = [0, 3, 3, 5, 13, 53, 185, 1873];
+  faces = [0, 3, 3, 5, 13, 53, 185, 445];
 document
   .querySelectorAll(".atlaslink")
   .forEach((a) => (a.href += "?lang=" + L("en", "zh")));
@@ -520,7 +520,8 @@ $("variants").innerHTML = sets
   $("players").onchange = () => reset();
   $("shuffle").onclick = () => reset(true);
   for (const [id, path] of Object.entries({
-    download: "dice/3947x1873/dice-3947x1873.txt",
+    download: "Dice/3947x445/dice-3947x445.txt",
+    diceAudit: "data/verification-3947x445.json",
     source: "data/result.json",
     primes: "data/prime-counterexamples.csv",
     powers: "data/prime-power-counterexamples.json",

@@ -13,7 +13,7 @@ const formulas = {
   symmetry: String.raw`x\mapsto\frac{x-a}{b-a}`,
   field: String.raw`a(7)=3947\qquad f(7)\le3947`,
   layers: String.raw`P(A>B)=\frac{\binom m2+w}{m^2}\qquad =\frac12+\frac{2w-m}{2m^2}\qquad >\frac12\iff w>\frac m2`,
-  construction: String.raw`\mathbb E[D_i]=\frac{6{,}923{,}312{,}693}{1{,}873}\qquad P_{\min}\approx50.00001425\%`,
+  construction: String.raw`\mathbb E[D_i]=879{,}034\qquad P_{\min}=\frac{99{,}013}{198{,}025}\approx50.00025249\%`,
 };
 function typeset(el) {
   const inline = {

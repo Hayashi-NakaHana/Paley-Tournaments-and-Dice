@@ -1,7 +1,7 @@
 name: Dice
 on:
   push:
-    paths: ['dice/**', 'website/**', 'src/verify-dice.cpp', '.github/workflows/dice.yml']
+    paths: ['Dice/**', 'website/**', 'src/verify-dice.cpp', 'src/site.py', 'src/dice/3947x445/**', 'data/verification-3947x445.json', '.github/workflows/dice.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: node website/verify.mjs
+      - run: python3 src/site.py && node website/verify.mjs --built
       - run: c++ -std=c++17 -O3 src/verify-dice.cpp -o verify-dice
-      - run: ./verify-dice < dice/3947x1873/dice-3947x1873.txt
+      - run: ./verify-dice < Dice/3947x1873/dice-3947x1873.txt
+      - run: sh src/dice/3947x445/reproduce.sh
+      - run: sh src/dice/3947x445/verify.sh

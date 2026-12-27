@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "dice": 3947,
+  "faces": 445,
+  "distinct": 1756415,
+  "minimumLabel": 1,
+  "maximumLabel": 1758067,
+  "sum": 391170130,
+  "mean": "879034",
+  "pairs": 7787431,
+  "denominator": 198025,
+  "min": 99013,
+  "max": 99020,
+  "votingDifferences": 3154356,
+  "example": {"winner": 533, "loser": 235, "allWins": 99013, "alignedWins": 220},
+  "histogram": {
+    "99013": 6199463,
+    "99014": 1310629,
+    "99015": 232254,
+    "99016": 38240,
+    "99017": 5844,
+    "99018": 873,
+    "99019": 106,
+    "99020": 22
+  }
+}
