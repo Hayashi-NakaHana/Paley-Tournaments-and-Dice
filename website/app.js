@@ -8,6 +8,7 @@ if (zh) {
     .querySelectorAll("[data-zh]")
     .forEach((e) => (e.innerHTML = e.dataset.zh));
   $("lang").textContent = "English";
+  $("priorDice").href += "&lang=zh";
 }
 $("lang").onclick = () =>
   (location.href =
@@ -19,7 +20,7 @@ $("lang").onclick = () =>
     }) +
     location.hash);
 const sets = [1, 3, 7, 19, 67, 331, 1163, 3947],
-  faces = [0, 3, 3, 5, 13, 53, 185, 445];
+  faces = [0, 3, 3, 5, 13, 53, 185, paleyFaces];
 document
   .querySelectorAll(".atlaslink")
   .forEach((a) => (a.href += "?lang=" + L("en", "zh")));
@@ -317,9 +318,11 @@ $("variants").innerHTML = sets
       return;
     }
 
+    const selectedOrder = sets[+$("players").value - 1];
     $("share").href =
       "?q=" +
-      sets[+$("players").value - 1] +
+      selectedOrder +
+      tableQuery(selectedOrder) +
       "&picks=" +
       ids.join(",") +
       (mode ? "" : "&mode=free") +
@@ -328,7 +331,8 @@ $("variants").innerHTML = sets
     $("inspect").textContent = L("Browse this set ↗", "查看这组面值 ↗");
     $("inspect").href =
       "atlas.html?q=" +
-      sets[+$("players").value - 1] +
+      selectedOrder +
+      tableQuery(selectedOrder) +
       "&die=" +
       ids[0] +
       (zh ? "&lang=zh" : "");
@@ -336,7 +340,8 @@ $("variants").innerHTML = sets
     $("status").textContent = L("Preparing the table…", "正在准备面值和对局…");
     worker.postMessage({
       ids,
-      q: sets[+$("players").value - 1],
+      q: selectedOrder,
+      m: paleyFaces,
       mode,
       strategy,
       version,
@@ -496,7 +501,7 @@ $("variants").innerHTML = sets
       $("tray").innerHTML = setup.ids
         .map(
           (v, i) =>
-            `<div class="tile ${mode && i === setup.ids.length - 1 ? "bot" : ""}"><a href="atlas.html?q=${sets[+$("players").value - 1]}&die=${v}&vs=${setup.ids[(i + 1) % setup.ids.length]}${zh ? "&lang=zh" : ""}" target="_blank">#${v} ↗</a><b>·</b></div>`,
+            `<div class="tile ${mode && i === setup.ids.length - 1 ? "bot" : ""}"><a href="atlas.html?q=${sets[+$("players").value - 1]}${tableQuery(sets[+$("players").value - 1])}&die=${v}&vs=${setup.ids[(i + 1) % setup.ids.length]}${zh ? "&lang=zh" : ""}" target="_blank">#${v} ↗</a><b>·</b></div>`,
         )
         .join("");
       render(setup);
@@ -520,8 +525,8 @@ $("variants").innerHTML = sets
   $("players").onchange = () => reset();
   $("shuffle").onclick = () => reset(true);
   for (const [id, path] of Object.entries({
-    download: "Dice/3947x445/dice-3947x445.txt",
-    diceAudit: "data/verification-3947x445.json",
+    download: "Dice/3947x351/dice-3947x351.txt",
+    diceAudit: "data/verification-3947x351.json",
     source: "data/result.json",
     primes: "data/prime-counterexamples.csv",
     powers: "data/prime-power-counterexamples.json",

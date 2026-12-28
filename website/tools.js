@@ -1,3 +1,12 @@
+// Keep a shared link tied to the chosen construction as new tables appear.
+const paleyTables = [351, 445];
+const requestedFaces = Number(
+  new URLSearchParams(location.search).get("faces"),
+);
+const paleyFaces = paleyTables.includes(requestedFaces)
+  ? requestedFaces
+  : paleyTables[0];
+const tableQuery = (q) => (q === 3947 ? "&faces=" + paleyFaces : "");
 const math = (tex) =>
   katex.renderToString(tex, { output: "htmlAndMathml", strict: "error" });
 const eq = (parts, ...values) => math(String.raw(parts, ...values));
@@ -13,7 +22,7 @@ const formulas = {
   symmetry: String.raw`x\mapsto\frac{x-a}{b-a}`,
   field: String.raw`a(7)=3947\qquad f(7)\le3947`,
   layers: String.raw`P(A>B)=\frac{\binom m2+w}{m^2}\qquad =\frac12+\frac{2w-m}{2m^2}\qquad >\frac12\iff w>\frac m2`,
-  construction: String.raw`\mathbb E[D_i]=879{,}034\qquad P_{\min}=\frac{99{,}013}{198{,}025}\approx50.00025249\%`,
+  construction: String.raw`\mathbb E[D_i]=692{,}699\qquad P_{\min}=\frac{61{,}601}{123{,}201}\approx50.00040584\%`,
 };
 function typeset(el) {
   const inline = {

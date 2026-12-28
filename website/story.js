@@ -1118,20 +1118,20 @@ chapter(
   "18",
   L("A very small advantage", "微小但严格的优势"),
   L(
-    "We used simulated annealing to move faces across the original layer boundaries, then adjusted the labels to equalize the sums. With 445 faces per die, two independent rolls give 198,025 outcomes. Across all 7,787,431 pairs the favorite wins between 99,013 and 99,020 of them.",
-    "我们用模拟退火让面值跨越原来的层，再调整面值，使所有骰子的面值和相等。每枚骰子有 445 个面，两枚分别掷一次，共有 198,025 种等概率结果。在全部 7,787,431 对骰子中，优势方赢 99,013 至 99,020 次。",
+    "Each die has 174 pairs of faces and three middle faces. A cyclic shift raises one label in a pair as it lowers the other by the same amount. All 3947 dice have the same mean. With 351 faces per die, the favorite wins 61,601 to 61,606 of the 123,201 possible outcomes.",
+    "每枚骰子有 174 对高低面，另有中间三面，共 351 面。循环平移时，一对中一面增加多少，另一面就减少多少，中间三面的和也保持不变。3947 枚骰子的期望因此完全相等。任取两枚，优势方在 123,201 种等可能结果中赢 61,601 至 61,606 次。",
   ),
   '<div class="row">' +
     `<h3 id="sample">${L("Simulate 100,000 games", "模拟十万局")}</h3>` +
     '<output id="empirical"></output></div><p class="note">' +
     L(
-      "Die 533 wins only 220 of the 445 aligned comparisons against die 235. Counting all pairs of faces reverses the verdict. Open the atlas to see why.",
-      "将面值分别排序，只比较同一列，533 号在 445 列中仅赢 220 列。把所有面值组合都算进去，胜负就反过来了。可以打开图鉴查看具体面值。",
+      "Die 273 wins only 173 of the 351 aligned comparisons against die 2. Counting all pairs of faces reverses the verdict. Open the atlas to see why.",
+      "将面值分别排序，只比较同一列，273 号在 351 列中仅赢 173 列。把所有面值组合都算进去，胜负就反过来了。可以打开图鉴查看具体面值。",
     ) +
     '</p><a href="' +
-    atlas(3947, 533, 235) +
+    atlas(3947, 273, 2) + "&faces=351" +
     '">' +
-    L("Inspect dice 533 and 235", "查看 533 号和 235 号") +
+    L("Inspect dice 273 and 2", "查看 273 号和 2 号") +
     " ↗</a>",
   true,
 );
@@ -1168,7 +1168,7 @@ function sampleRun() {
   sampleWins = [0];
   let n = 0;
   for (let i = 1; i <= 100000; i++) {
-    n += Math.random() < 99013 / 198025;
+    n += Math.random() < 61601 / 123201;
     if (i % 1000 === 0) sampleWins.push(n);
   }
   trial.jump(0);
@@ -1238,8 +1238,8 @@ beforeLab(
 );
 beforeLab(
   "construction",
-  "Die 533 beats die 235 by just one outcome, with 99,013 wins and 99,012 losses. In 100,000 trials its expected win count is about 50,000.252, with a standard deviation of about 158. Either die can easily lead in the simulation.",
-  "533 号对 235 号有 99,013 种胜局、99,012 种负局，只差一种结果。掷十万局，533 号的期望胜局数约为 50,000.252，标准差却约为 @\\sqrt{100000/4}\\approx158@ 局。模拟时，双方都有可能领先。",
+  "Die 273 beats die 2 by just one outcome, with 61,601 wins and 61,600 losses. In 100,000 trials its expected win count is about 50,000.406, with a standard deviation of about 158. Either die can easily lead in the simulation.",
+  "273 号对 2 号有 61,601 种胜局、61,600 种负局，只差一种结果。掷十万局，273 号的期望胜局数约为 50,000.406，标准差却约为 @\\sqrt{100000/4}\\approx158@ 局。模拟时，双方都有可能领先。",
 );
 // Two rankings per edge. A gap at the top of the final ranking makes the sums unequal.
 {

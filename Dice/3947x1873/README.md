@@ -1,6 +1,6 @@
 # 3947 × 1873
 
-This is the table used in the [English preprint](../../proof/paper/main.pdf). The interactive companion now uses the [445-face construction](../3947x445/).
+This is the table used in the [English preprint](../../proof/paper/main.pdf). The interactive companion now uses the [351-face construction](../3947x351/).
 
 ## Construction Information
 

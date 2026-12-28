@@ -49,6 +49,6 @@ Only on successful termination of the last command, try the equal-sum constructi
 
 ```sh
 c++ -std=c++17 -O3 build.cpp -o build
-c++ -std=c++17 -O3 verify.cpp -o verify
+c++ -std=c++17 -O3 ../verify-pairs.cpp -o verify
 ./build 443 auto --binary < next.duo.word > candidate.txt && ./verify 443 candidate.txt
 ```

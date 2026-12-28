@@ -1,7 +1,7 @@
 let sets = new Map();
-async function dataset(q) {
-  if (sets.has(q)) return sets.get(q);
-  const m = 445;
+async function dataset(q, m) {
+  const key = q === 3947 ? q + "x" + m : q;
+  if (sets.has(key)) return sets.get(key);
   let r = await fetch(q === 3947 ? q + "x" + m + ".bin" : q + ".json");
   let data;
   if (q !== 3947) data = await r.json();
@@ -13,7 +13,7 @@ async function dataset(q) {
     );
   } else {
     const base = self.location.pathname.includes("/website/") ? "../" : "./";
-    r = await fetch(base + "Dice/3947x445/dice-3947x445.txt");
+    r = await fetch(base + `Dice/${key}/dice-${key}.txt`);
     if (!r.ok) throw Error("data");
     data = (await r.text())
       .trim()
@@ -21,9 +21,12 @@ async function dataset(q) {
       .slice(1)
       .map((s) => Uint32Array.from(s.trim().split(/\s+/), Number));
   }
-  if (data.length !== q || data.some((a) => a.length !== (q === 3947 ? m : data[0].length)))
+  if (
+    data.length !== q ||
+    data.some((a) => a.length !== (q === 3947 ? m : data[0].length))
+  )
     throw Error("length");
-  sets.set(q, data);
+  sets.set(key, data);
   return data;
 }
 function wins(a, b) {
@@ -75,7 +78,7 @@ function prepare(data, ids, mode, strategy) {
 }
 self.onmessage = async ({ data: d }) => {
   try {
-    const data = await dataset(d.q);
+    const data = await dataset(d.q, d.m);
     const setup = prepare(data, d.ids, d.mode, d.strategy);
     const rows = setup.ids.map((i) => data[i].slice());
     postMessage({ setup, rows, version: d.version });

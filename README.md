@@ -6,7 +6,7 @@ English · [简体中文](readme_zh.md)
 
 **Jianhua Lin** · Independent Researcher · [hayasi25252@outlook.com](mailto:hayasi25252@outlook.com)
 
-Pick any seven of the 3947 dice. Another die beats each of them individually with probability greater than one half. Each die has **445 equiprobable faces** and mean **879,034**. For example, [die 533 against die 235](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235) wins 99,013 of the 198,025 possible outcomes and loses 99,012.
+Pick any seven of the 3947 dice. Another die beats each of them individually with probability greater than one half. Each die has **351 equiprobable faces** and mean **692,699**. For example, [die 273 beats die 2](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&faces=351&die=273&vs=2) by one outcome, with 61,601 wins and 61,600 losses.
 
 ## Computational result
 
@@ -23,7 +23,8 @@ For a finite field of order q congruent to 3 modulo 4, draw an arrow from i to j
 | [Prime orders](data/prime-counterexamples.csv) | 277 explicit seven-sets with no common predecessor |
 | [Other prime powers](data/prime-power-counterexamples.json) | 27, 243, 343, 1331 and 2187 |
 | [Order 3947](data/result.json) | C++ search completed 167,953 blocks with 1,025,445,938 five-set visits |
-| [445-face construction](Dice/3947x445/) | All 7,787,431 pairs of equal-mean dice realize the prescribed Paley directions |
+| [351-face construction](Dice/3947x351/) | Cyclic construction using every integer from 1 to 1,385,397 once |
+| [445-face construction](Dice/3947x445/) | Earlier equal-mean table obtained by annealing |
 | [1873-face construction](Dice/3947x1873/) | Original table cited in the English preprint |
 
 The positive result comes from the C++ search. The separate SAT search did not complete. The [English manuscript](proof/paper/main.pdf) describes the search. [Lean formalization](proof/lean/) is planned. No formal certificate or independent implementation of the positive search is claimed.
@@ -35,11 +36,12 @@ Run from the repository root with Python 3.9+ and a C++17 compiler. Keep Python 
 ```sh
 shasum -a 256 -c data/SHA256SUMS
 python3 src/check.py
-sh src/dice/3947x445/verify.sh
+sh src/dice/verify.sh 351 445
+sh src/dice/cyclic/reproduce.sh 351
 sh src/dice/3947x445/reproduce.sh
 ```
 
-The quick check covers the 282 smaller orders and the block index. `verify.sh` reads the 445-face table, checks the sums, global distinctness and all pairwise win counts, and compares the result with the [recorded histogram](data/verification-3947x445.json). `reproduce.sh` rebuilds the table from the saved order and checks it byte for byte. Both scripts run offline.
+The quick check covers the 282 smaller orders and the block index. The dice verifier checks all labels, equal sums and every pair of dice against the required Paley directions. It compares all 7,787,431 results per table with the published histograms for [351 faces](data/verification-3947x351.json) and [445 faces](data/verification-3947x445.json). The two replay commands reconstruct each TXT byte for byte. These checks run offline.
 
 To repeat the entire positive search, allow many hours. The replay uses the original engine. Each block must finish with the recorded visit count.
 
@@ -52,11 +54,11 @@ The manual **Full C++ replay** workflow divides the same work into 16 shards. Al
 
 ## Dice and interactive companion
 
-The [445-face construction](Dice/3947x445/) starts from [Youhua Li’s 481-face table](https://github.com/YouhuaLi/Intransitive_dice/blob/78d15b7f848c91f0906b07307c02ebafe8d0bedd/best_results/paley_3947_481.txt) and uses simulated annealing, local reordering and a final equal-sum adjustment. Every die sums to 391,170,130. All 1,756,415 labels are distinct positive integers. This gives an upper bound of 445 faces. The minimum is open.
+The [351-face construction](Dice/3947x351/) pairs 174 low faces with 174 high faces and adds three middle faces. A cyclic shift preserves the sum of each pair and of the three middle faces. Every die sums to 243,137,349. This gives an upper bound of 351 faces. The minimum is open.
 
-Count all 445² outcomes when comparing dice. Comparing only the corresponding entries of two sorted rows reverses the winner in 3,154,356 pairs. [Download the table](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x445/dice-3947x445.txt) or [inspect an example](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235).
+Count all 351² outcomes when comparing dice. Comparing only corresponding entries of the sorted rows reverses the winner for 3,608,152 pairs. [Download the complete table](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x351/dice-3947x351.txt) or [inspect the example](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&faces=351&die=273&vs=2).
 
-The English preprint describes the earlier [1873-face construction](Dice/3947x1873/). For the appendix command use the current path `Dice/3947x1873/dice-3947x1873.txt` with an uppercase D.
+The [445-face table](Dice/3947x445/) was obtained by reducing [Youhua Li’s 481-face construction](https://github.com/YouhuaLi/Intransitive_dice/blob/78d15b7f848c91f0906b07307c02ebafe8d0bedd/best_results/paley_3947_481.txt). The English preprint describes the earlier [1873-face construction](Dice/3947x1873/). For the appendix command use the current path `Dice/3947x1873/dice-3947x1873.txt` with an uppercase D.
 
 To run the bilingual simulation locally, use the following commands and open [localhost](http://127.0.0.1:8047/).
 
@@ -67,11 +69,13 @@ python3 -m http.server 8047 --directory _site --bind 127.0.0.1
 
 Select **GitHub Actions** as the Pages source for deployment. [Website](website/) contains the English and Chinese interface, two selection modes, four computer strategies and theoretical and observed statistics. All die IDs start at 0. A pairwise advantage does not guarantee first place.
 
-The interactive chapters run from a three-die cycle to the 3947-vertex graph. Open `atlas.html?q=3947&die=533&vs=235` on the built site to inspect labels. The atlas loads 16 rows at a time. The game runs on the main page at `#play`.
+The interactive chapters run from a three-die cycle to the 3947-vertex graph. Open `atlas.html?q=3947&faces=351&die=273&vs=2` on the built site to inspect labels. The atlas loads 16 rows at a time. The game runs on the main page at `#play`.
 
 The seven-die example is due to M. Oskar van Deventer. The 19-die data follow [Michael Purcell, Table 7](https://doi.org/10.1080/00029890.2023.2178218). The examples for 67, 331 and 1163 preserve the column orders from [SteefCoder’s FAS results](https://github.com/SteefCoder/nontransitive-dice/tree/42eb35998dff284a7852084a4422971bd167b7b9/tournaments/n-player/best_results), located through [Youhua Li’s survey](https://github.com/YouhuaLi/Intransitive_dice). We assigned new integer labels to equalize means. Run `node website/verify.mjs` for the six smaller tables. [Greedy Queens](https://greedyqueens.com/) inspired the interactive presentation.
 
 ## Search tools
+
+For the cyclic construction, the [174 offsets and two rankings](data/offsets-3947x351.txt) reproduce the entire table. See the [formula, generator and search instructions](src/dice/cyclic/).
 
 For the 445-face result, see the [C++ solver](src/dice/3947x445/search.cpp) and [instructions for continuing the search](src/dice/3947x445/#exploring-other-face-counts).
 

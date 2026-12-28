@@ -1,10 +1,10 @@
 # 3947 dice with 445 faces each
 
-[Face labels](dice-3947x445.txt) · [Download TXT](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x445/dice-3947x445.txt) · [Verification report](../../data/verification-3947x445.json) · [Explore dice 533 and 235](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&die=533&vs=235)
+[Face labels](dice-3947x445.txt) · [Download TXT](https://raw.githubusercontent.com/Hayashi-NakaHana/Paley-Tournaments-and-Dice/main/Dice/3947x445/dice-3947x445.txt) · [Verification report](../../data/verification-3947x445.json) · [Explore dice 533 and 235](https://hayashi-nakahana.github.io/Paley-Tournaments-and-Dice/atlas.html?q=3947&faces=445&die=533&vs=235)
 
 Jianhua Lin · 28 December 2026 · Eight players · Paley tournament of order 3947
 
-This construction gives an upper bound of 445 faces. The minimum remains open. GPT assisted with the implementation and verification.
+A later [351-face construction](../3947x351/) uses cyclic shifts. The minimum remains open. GPT assisted with the implementation and verification.
 
 Die IDs run from 0 to 3946. The file `dice-3947x445.txt` uses a header `>i` followed by the 445 equiprobable faces of die i in increasing order. Line breaks inside a record are for readability. All 1,756,415 labels are distinct positive integers, ranging from 1 to 1,758,067 with 1,652 integers omitted.
 

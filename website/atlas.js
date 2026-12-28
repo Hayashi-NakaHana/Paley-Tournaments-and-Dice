@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id),
   zh = params.get("lang") === "zh",
   L = (a, b) => (zh ? b : a),
   qs = [3, 7, 19, 67, 331, 1163, 3947],
-  ms = [3, 3, 5, 13, 53, 185, 445],
+  ms = [3, 3, 5, 13, 53, 185, paleyFaces],
   cache = new Map();
 let q = qs.includes(+params.get("q")) ? +params.get("q") : 7,
   idx = 0,
@@ -13,7 +13,6 @@ let q = qs.includes(+params.get("q")) ? +params.get("q") : 7,
 document.documentElement.lang = L("en", "zh-Hans");
 $("heading").textContent = L("Dice atlas", "骰子图鉴");
 $("back").textContent = L("Play ↗", "游戏 ↗");
-$("back").href = "./" + L("", "?lang=zh") + "#play";
 $("lang").textContent = L("中文", "English");
 $("lang").onclick = () => {
   let u = new URL(location.href);
@@ -49,6 +48,7 @@ $("search").placeholder = L("Find a label", "查找面值");
 $("copy").textContent = L("Copy all", "复制全部");
 function select(id) {
   q = id;
+  $("back").href = "./?q=" + q + tableQuery(q) + L("", "&lang=zh") + "#play";
   side = 0;
   idx = qs.indexOf(id);
   $("setSize").textContent =
@@ -76,7 +76,9 @@ function select(id) {
 }
 async function row(id) {
   let big = q === 3947,
-    url = big ? "rows/3947x445/" + (id >> 4) + ".bin" : q + ".json";
+    url = big
+      ? "rows/3947x" + paleyFaces + "/" + (id >> 4) + ".bin"
+      : q + ".json";
   if (!cache.has(url))
     cache.set(
       url,
@@ -111,7 +113,7 @@ async function load() {
   history.replaceState(
     null,
     "",
-    "?q=" + q + "&die=" + i + "&vs=" + j + L("", "&lang=zh"),
+    "?q=" + q + tableQuery(q) + "&die=" + i + "&vs=" + j + L("", "&lang=zh"),
   );
   $("atlas").classList.remove("invalid");
   $("less").disabled = j === 0;
@@ -150,6 +152,7 @@ async function load() {
       (i === j ? "" : "," + j) +
       "&q=" +
       q +
+      tableQuery(q) +
       L("", "&lang=zh") +
       "#play";
     $("pair").textContent = L("Play with these dice →", "带入自由游戏 →");
